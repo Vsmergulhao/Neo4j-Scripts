@@ -155,9 +155,11 @@ MATCH(act: Actor {id: 3})
 MATCH(dir: Director {id: 2})
 MATCH(act2: Actor {id: 4})
 MATCH(use: User {id: 2})
-MERGE(act)-[:ACTED_IN]->(mov)-[:IN_GENRE]->(gen)
+MERGE(act)-[:ACTED_IN]->(mov)
 MERGE(act2)-[:ACTED_IN]->(mov)
-MERGE(dir)-[:DIRECTED]->(mov)<-[:WATECHED {rating: 4.8}]-(use);
+MERGE(mov)-[:IN_GENRE]->(gen)
+MERGE(mov)<-[:WATECHED {rating: 4.8}]-(use)
+MERGE(dir)-[:DIRECTED]->(mov);
 
 //3 Batman: O Cavaleiro das Trevas	4 Ação/ 5 Crime			5 Christian Bale				3 Christopher Nolan
 MATCH(mov: Movie {id: 3})
@@ -226,7 +228,8 @@ MATCH(act: Actor {id: 10})
 MATCH(dir: Director {id: 3})
 MATCH(use: User {id: 8})
 MERGE(act)-[:ACTED_IN]->(mov)-[:IN_GENRE]->(gen)
-MERGE(dir)-[:DIRECTED]->(mov)-[:IN_GENRE]->(gen2)
+MERGE(dir)-[:DIRECTED]->(mov)
+MERGE(mov)-[:IN_GENRE]->(gen2)
 MERGE(use)-[:WATECHED {rating: 4.8}]->(mov);
 
 //9 Titanic				9 Romance/1 Drama			10 Leonardo DiCaprio/ 11 Kate Winslet		8 James Cameron
@@ -239,7 +242,8 @@ MATCH(act2: Actor {id: 12})
 MATCH(dir: Director {id: 8})
 MATCH(use: User {id: 9})
 MERGE(act)-[:ACTED_IN]->(mov)-[:IN_GENRE]->(gen)
-MERGE(dir)-[:DIRECTED]->(mov)-[:IN_GENRE]->(gen2)
+MERGE(dir)-[:DIRECTED]->(mov)
+MERGE(mov)-[:IN_GENRE]->(gen2)
 MERGE(act2)-[:ACTED_IN]->(mov)
 MERGE(use)-[:WATECHED {rating: 4.8}]->(mov);
 
@@ -252,7 +256,8 @@ MATCH(act: Actor {id: 13})
 MATCH(dir: Director {id: 9})
 MATCH(use: User {id: 10})
 MERGE(act)-[:ACTED_IN]->(mov)-[:IN_GENRE]->(gen)
-MERGE(dir)-[:DIRECTED]->(mov)-[:IN_GENRE]->(gen2)
+MERGE(dir)-[:DIRECTED]->(mov)
+MERGE(mov)-[:IN_GENRE]->(gen2)
 MERGE(use)-[:WATECHED {rating: 4.8}]->(mov);
 
 //Nome da Série 		Gênero Principal			Ator Principal				Criador / Diretor Principal
@@ -282,7 +287,8 @@ MATCH(dir: Director {id: 11})
 MATCH(dir2: Director {id: 12})
 MATCH(use: User {id: 2})
 MERGE(act)-[:ACTED_IN]->(ser)-[:IN_GENRE]->(gen)
-MERGE(act2)-[:ACTED_IN]->(ser)-[:IN_GENRE]->(gen2)
+MERGE(act2)-[:ACTED_IN]->(ser)
+MERGE(ser)-[:IN_GENRE]->(gen2)
 MERGE(ser)-[:IN_GENRE]->(gen3)
 MERGE (use)-[:WATECHED {rating: 4.2}]->(ser)
 MERGE(dir)-[:DIRECTED]->(ser)<-[:DIRECTED]-(dir2);
@@ -297,7 +303,8 @@ MATCH(act2: Actor {id: 14})
 MATCH(dir: Director {id: 13})
 MATCH(use: User {id: 3})
 MERGE(act)-[:ACTED_IN]->(ser)-[:IN_GENRE]->(gen)
-MERGE(act2)-[:ACTED_IN]->(ser)-[:IN_GENRE]->(gen2)
+MERGE(act2)-[:ACTED_IN]->(ser)
+MERGE(ser)-[:IN_GENRE]->(gen2)
 MERGE(ser)-[:IN_GENRE]->(gen3)
 MERGE(ser)<-[:WATECHED {rating: 4.5}]-(use)
 MERGE(dir)-[:DIRECTED]->(ser);
@@ -359,7 +366,8 @@ MATCH(act3: Actor {id: 25})
 MATCH(dir: Director {id: 17})
 MATCH(use: User {id: 7})
 MERGE(act)-[:ACTED_IN]->(ser)-[:IN_GENRE]->(gen)
-MERGE(act2)-[:ACTED_IN]->(ser)-[:IN_GENRE]->(gen2)
+MERGE(act2)-[:ACTED_IN]->(ser)
+MERGE(ser)-[:IN_GENRE]->(gen2)
 MERGE(act3)-[:ACTED_IN]->(ser)
 MERGE(ser)<-[:WATECHED {rating: 4.5}]-(use)
 MERGE(dir)-[:DIRECTED]->(ser)
